@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust Travel | Destinations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet CSS for Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation bar -->
+  <header>
+    <nav class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-plane-departure"></i>
+        Wanderlust<span>Travel</span>
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="tours.html">Tours</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Our Destinations</h1>
+        <p>Explore the most beautiful and stunning places around the globe. Discover cultures, nature, and adventure.</p>
+      </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <section class="section" style="padding-bottom: 2rem;">
+      <div class="container">
+        <div style="background: var(--text-light); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+          <div style="flex: 1; min-width: 250px;">
+            <input type="text" id="searchInput" placeholder="Search destinations by name..." style="width: 100%; padding: 0.8rem 1rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 1rem;">
+          </div>
+          <div style="flex: 1; min-width: 200px; max-width: 300px;">
+            <select id="categoryFilter" style="width: 100%; padding: 0.8rem 1rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 1rem; appearance: none; background: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'12\' viewBox=\'0 0 24 24\'><path d=\'M7 10l5 5 5-5z\'/></svg>') no-repeat right 1rem center / 15px;">
+              <option value="All">All Categories</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Beach">Beach</option>
+              <option value="Adventure">Adventure</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid-container" id="destinationsGrid">
+          
+          <div class="card dest-card" data-name="Paris, France" data-category="Cultural">
+            <div class="card-img">
+              <img src="images/paris_dest.png" alt="Paris city view">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Paris, France</h3>
+              <p class="card-text">Experience the city of love, fashion, and the iconic Eiffel Tower illuminated at sunset.</p>
+              <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">View Tours</a>
+            </div>
+          </div>
+
+          <div class="card dest-card" data-name="Bali, Indonesia" data-category="Beach">
+            <div class="card-img">
+              <img src="images/bali_dest.png" alt="Bali Temples">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bali, Indonesia</h3>
+              <p class="card-text">Discover spiritual temples, lush rice terraces, and beautiful tropical beaches.</p>
+              <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">View Tours</a>
+            </div>
+          </div>
+
+          <div class="card dest-card" data-name="Swiss Alps, Switzerland" data-category="Adventure">
+            <div class="card-img">
+              <img src="images/swiss_tour.png" alt="Swiss Alps">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Swiss Alps, Switzerland</h3>
+              <p class="card-text">Breathtaking views of snow-capped mountains, perfect for skiing and cozy cabin stays.</p>
+              <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">View Tours</a>
+            </div>
+          </div>
+
+          <div class="card dest-card" data-name="Maldives" data-category="Beach">
+            <div class="card-img">
+              <img src="images/hero_bg.png" alt="Tropical Beach">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Maldives</h3>
+              <p class="card-text">The perfect tropical getaway with crystal clear waters and stunning sunsets.</p>
+              <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">View Tours</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- Interactive Map Section -->
+    <section class="section section-bg">
+      <div class="container">
+        <h2 class="section-title">Explore Destinations on Map</h2>
+        <div style="border-radius: 15px; overflow: hidden; box-shadow: var(--shadow-md); height: 400px; position: relative;">
+          <!-- Leaflet Map Container -->
+          <div id="destinationsMap" style="width: 100%; height: 100%; z-index: 1;"></div>
+          
+          <!-- Open in Maps Button Overlay -->
+          <a href="https://www.google.com/maps" target="_blank" style="position: absolute; top: 10px; left: 60px; z-index: 1000; background: var(--text-light); padding: 8px 15px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); font-weight: 500; color: #1a73e8; display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 0.9rem; transition: background 0.2s;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='var(--text-light)'">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tourism Website. All rights reserved.</p>
+        <div class="social-links" style="margin-top: 0;">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

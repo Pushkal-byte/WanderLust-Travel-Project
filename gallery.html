@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust Travel | Image Gallery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Lightweight Lightbox CSS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-category {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(11, 45, 114, 0.8);
+      color: #fff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox Modal */
+    #lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    #lightbox.active {
+      display: flex;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 5px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      animation: fadeIn 0.3s ease;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .lightbox-close:hover {
+      color: var(--accent-cyan);
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      padding: 1rem;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    .lightbox-nav:hover {
+      color: var(--accent-cyan);
+    }
+    .lightbox-prev {
+      left: 20px;
+    }
+    .lightbox-next {
+      right: 20px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation bar -->
+  <header>
+    <nav class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-plane-departure"></i>
+        Wanderlust<span>Travel</span>
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="tours.html">Tours</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>Image Gallery</h1>
+        <p>A collection of beautiful moments captured across different destinations. Get inspired for your next trip.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+          
+          <div class="gallery-item">
+            <img src="images/bali_dest.png" alt="Cultural temples in Bali" class="gallery-img">
+            <span class="gallery-category">Cultural</span>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/hero_bg.png" alt="Tropical wide beach" class="gallery-img">
+            <span class="gallery-category">Beaches</span>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/paris_dest.png" alt="Eiffel Tower sunset" class="gallery-img">
+            <span class="gallery-category">Cities</span>
+          </div>
+
+          <div class="gallery-item">
+            <img src="images/swiss_tour.png" alt="Swiss Alps cabins" class="gallery-img">
+            <span class="gallery-category">Mountains</span>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox">
+      <span class="lightbox-close"><i class="fa-solid fa-xmark"></i></span>
+      <span class="lightbox-nav lightbox-prev"><i class="fa-solid fa-chevron-left"></i></span>
+      <img id="lightbox-img" src="" alt="">
+      <span class="lightbox-nav lightbox-next"><i class="fa-solid fa-chevron-right"></i></span>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tourism Website. All rights reserved.</p>
+        <div class="social-links" style="margin-top: 0;">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
